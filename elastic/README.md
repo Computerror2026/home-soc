@@ -6,9 +6,14 @@ Gebaseerd op Elastic's officiële Docker Compose-voorbeeld, teruggebracht naar �
 ## Starten
 
 ```bash
-cp .env.example .env          # vul de wachtwoorden en ENCRYPTION_KEY in
+# Maak je eigen instellingenbestand; vul daarna de wachtwoorden en ENCRYPTION_KEY in (.env komt nooit in Git)
+cp .env.example .env
+
+# Start alle containers op de achtergrond
 docker compose up -d
-docker compose ps             # wacht tot es01 en kibana "healthy" zijn (eerste keer 2 tot 5 minuten)
+
+# Toon de status; wacht tot es01 en kibana "healthy" zijn (eerste keer 2 tot 5 minuten)
+docker compose ps
 ```
 
 Kibana: `http://<ip-van-de-vm>:5601`, inloggen als `elastic` met het wachtwoord uit `.env`.
@@ -16,15 +21,26 @@ Kibana: `http://<ip-van-de-vm>:5601`, inloggen als `elastic` met het wachtwoord 
 ## Stoppen en opnieuw beginnen
 
 ```bash
-docker compose down           # stopt, data blijft bewaard
-docker compose down -v        # stopt en wist ALLE data en certificaten
+# Stop en verwijder de containers; de data in de volumes blijft bewaard
+docker compose down
+
+# Stop en verwijder de containers ÉN de volumes (-v): alle data en certificaten zijn dan weg
+docker compose down -v
 ```
 
 ## Upgraden
 
 1. Maak een snapshot van de VM.
 2. Verhoog `STACK_VERSION` in `.env` (alleen binnen dezelfde of de volgende minorversie).
-3. `docker compose pull && docker compose up -d`.
+3. Haal de nieuwe images op en herstart de containers die veranderd zijn:
+
+```bash
+# Download de images van de versie die nu in .env staat
+docker compose pull
+
+# Start de containers opnieuw met de nieuwe images; ongewijzigde containers blijven draaien
+docker compose up -d
+```
 
 ## Bekende valkuilen
 
