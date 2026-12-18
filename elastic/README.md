@@ -3,6 +3,10 @@
 Elasticsearch en Kibana in Docker Compose, single node, met TLS tussen beide.
 Gebaseerd op Elastic's officiële Docker Compose-voorbeeld, teruggebracht naar één node.
 
+**Eerste keer?** Volg `docs/00-voorbereiding-oude-mac.md`, stap 3 en 4: daar staat elke stap uitgebreid, met wat je moet zien en wat je doet als het misgaat. Alle commando's hieronder typ je in de VM, in de map `home-soc/elastic`.
+
+**Wachtwoorden in `.env`: alleen letters en cijfers**, minstens 20 tekens. Tekens als `$ ' " \ #` breken het setup-script.
+
 ## Starten
 
 ```bash
